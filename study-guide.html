@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithms & Data Structures - Study Guide</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface2: #334155;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --accent3: #34d399;
+    --accent4: #f472b6;
+    --accent5: #fb923c;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --correct: #4ade80;
+    --wrong: #f87171;
+    --border: #475569;
+    --code-bg: #0d1117;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent4));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .subtitle { text-align: center; color: var(--text-dim); margin-bottom: 2rem; font-size: 1.1rem; }
+
+  /* Table of Contents */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .toc h2 { color: var(--accent); margin-bottom: 1rem; font-size: 1.3rem; }
+  .toc ul { list-style: none; }
+  .toc li { margin: 0.4rem 0; }
+  .toc a {
+    color: var(--accent2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  .toc .section-label {
+    color: var(--text-dim);
+    font-weight: 600;
+    margin-top: 0.8rem;
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Section */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  .section h2 {
+    font-size: 1.5rem;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .section h3 {
+    color: var(--accent2);
+    margin: 1.5rem 0 0.8rem;
+    font-size: 1.15rem;
+  }
+
+  /* Question card */
+  .question {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--accent2);
+  }
+  .question .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+  .question .q-num {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+  .question .q-tag {
+    background: var(--accent2);
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .question .q-text {
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .options { list-style: none; margin-bottom: 1rem; }
+  .options li {
+    padding: 0.5rem 1rem;
+    margin: 0.3rem 0;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .options li:hover { background: rgba(56,189,248,0.1); border-color: var(--accent); }
+  .options li.correct { background: rgba(74,222,128,0.15); border-color: var(--correct); color: var(--correct); }
+  .options li.wrong { background: rgba(248,113,113,0.1); border-color: var(--wrong); color: var(--wrong); text-decoration: line-through; }
+
+  .answer-btn {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+  .answer-btn:hover { background: var(--accent2); color: #fff; }
+
+  .explanation {
+    display: none;
+    background: rgba(56,189,248,0.08);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin-top: 1rem;
+  }
+  .explanation.show { display: block; }
+  .explanation h4 { color: var(--correct); margin-bottom: 0.5rem; }
+
+  /* Visuals */
+  .visual {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .visual svg { max-width: 100%; height: auto; }
+
+  /* Stack/Queue diagrams via CSS */
+  .ds-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    align-items: flex-end;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+  .ds-cell {
+    background: var(--accent);
+    color: var(--bg);
+    min-width: 50px;
+    padding: 0.6rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    border-radius: 6px;
+    font-size: 1rem;
+    position: relative;
+  }
+  .ds-cell.highlight { background: var(--accent4); }
+  .ds-cell.removed { background: var(--wrong); opacity: 0.5; text-decoration: line-through; }
+  .ds-cell.added { background: var(--correct); color: var(--bg); }
+
+  .stack-vertical {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 4px;
+    margin: 1rem auto;
+    width: fit-content;
+  }
+  .stack-vertical .ds-cell {
+    min-width: 80px;
+  }
+
+  .arrow { color: var(--accent5); font-size: 1.5rem; font-weight: 700; }
+
+  /* Code blocks */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 1rem 0;
+  }
+  code { font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+  .keyword { color: var(--accent4); }
+  .type { color: var(--accent); }
+  .string { color: var(--correct); }
+  .comment { color: var(--text-dim); font-style: italic; }
+  .num { color: var(--accent5); }
+
+  /* Complexity table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    text-align: center;
+  }
+  th { background: var(--accent); color: var(--bg); font-weight: 700; }
+  td { background: var(--surface2); }
+
+  /* Linked list visual */
+  .ll-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .ll-node {
+    background: var(--accent2);
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .ll-node.head { background: var(--correct); color: var(--bg); }
+  .ll-node.tail { background: var(--accent4); }
+  .ll-node.target { background: var(--wrong); }
+  .ll-arrow {
+    color: var(--accent5);
+    font-size: 1.3rem;
+    padding: 0 0.3rem;
+  }
+  .ll-arrow-bi { color: var(--accent5); font-size: 1rem; padding: 0 0.2rem; }
+
+  /* Flowchart via nested divs */
+  .flow-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 1.5rem 0;
+  }
+  .flow-box {
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    max-width: 340px;
+    font-size: 0.85rem;
+  }
+  .flow-start { background: var(--correct); color: var(--bg); border-radius: 50px; }
+  .flow-process { background: var(--accent); color: var(--bg); }
+  .flow-decision { background: var(--accent5); color: var(--bg); transform: rotate(0deg); border-radius: 4px; border: 2px dashed var(--accent5); background: rgba(251,146,60,0.2); color: var(--accent5); }
+  .flow-io { background: var(--accent4); color: var(--bg); transform: skewX(-10deg); }
+  .flow-io span { display: inline-block; transform: skewX(10deg); }
+  .flow-arrow { color: var(--text-dim); font-size: 1.2rem; }
+  .flow-label { color: var(--text-dim); font-size: 0.75rem; }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  /* Concept card */
+  .concept {
+    background: rgba(129,140,248,0.1);
+    border: 1px solid var(--accent2);
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+  }
+  .concept h4 { color: var(--accent2); margin-bottom: 0.5rem; }
+
+  /* Key insight */
+  .insight {
+    background: rgba(52,211,153,0.1);
+    border-left: 4px solid var(--accent3);
+    padding: 1rem 1.2rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .insight strong { color: var(--accent3); }
+
+  /* Step boxes */
+  .steps { counter-reset: step; }
+  .step {
+    counter-increment: step;
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 1rem 1rem 1rem 3.5rem;
+    margin: 0.5rem 0;
+    position: relative;
+  }
+  .step::before {
+    content: counter(step);
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    background: var(--accent);
+    color: var(--bg);
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .compare-card {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 1.2rem;
+    border-top: 3px solid var(--accent);
+  }
+  .compare-card:nth-child(2) { border-top-color: var(--accent4); }
+  .compare-card h4 { margin-bottom: 0.5rem; }
+
+  @media (max-width: 700px) {
+    body { padding: 1rem; }
+    .comparison { grid-template-columns: 1fr; }
+    .section { padding: 1.2rem; }
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent4));
+    z-index: 1000;
+    transition: width 0.15s;
+  }
+
+  .score-display {
+    text-align: center;
+    padding: 1rem;
+    background: var(--surface2);
+    border-radius: 10px;
+    margin: 1rem 0;
+    font-size: 1.2rem;
+  }
+  .score-display .score-num { color: var(--accent); font-weight: 700; font-size: 2rem; }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="container">
+
+<h1>Algorithms & Data Structures</h1>
+<p class="subtitle">Interactive Study Guide -- Midterm Exam Practice (UTS 2023/2024)</p>
+
+<!-- ============ TABLE OF CONTENTS ============ -->
+<div class="toc" id="toc">
+  <h2>Table of Contents</h2>
+  <ul>
+    <span class="section-label">Concept Review</span>
+    <li><a href="#concept-stack">1. Stacks (LIFO)</a></li>
+    <li><a href="#concept-queue">2. Queues (FIFO)</a></li>
+    <li><a href="#concept-ll">3. Linked Lists</a></li>
+    <li><a href="#concept-tree">4. Trees vs Arrays</a></li>
+    <li><a href="#concept-complexity">5. Time Complexity & Big-O</a></li>
+    <li><a href="#concept-flowchart">6. Flowchart Symbols</a></li>
+    <li><a href="#concept-sorting">7. Sorting Algorithms</a></li>
+    <span class="section-label">Practice Problems</span>
+    <li><a href="#mc">Multiple Choice (12 Questions)</a></li>
+    <li><a href="#short">Short Answer (3 Questions)</a></li>
+    <li><a href="#essay">Essay Questions (2 Questions)</a></li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!--                    CONCEPT REVIEW SECTIONS                    -->
+<!-- ============================================================ -->
+
+<!-- ===== STACK ===== -->
+<div class="section" id="concept-stack">
+  <h2>1. Stacks (LIFO -- Last In, First Out)</h2>
+
+  <div class="concept">
+    <h4>What is a Stack?</h4>
+    <p>A stack is like a pile of plates: you can only add to the <strong>top</strong> and remove from the <strong>top</strong>. The last item added is the first one removed.</p>
+  </div>
+
+  <div class="comparison">
+    <div class="compare-card">
+      <h4 style="color:var(--accent)">Key Operations</h4>
+      <p><strong>push(x)</strong> -- Add element x to the top</p>
+      <p><strong>pop()</strong> -- Remove and return the top element</p>
+      <p><strong>peek()/top()</strong> -- Look at the top without removing</p>
+      <p><strong>isEmpty()</strong> -- Check if stack is empty</p>
+    </div>
+    <div class="compare-card">
+      <h4 style="color:var(--accent4)">Time Complexities</h4>
+      <p><strong>push:</strong> O(1)</p>
+      <p><strong>pop:</strong> O(1)</p>
+      <p><strong>peek:</strong> O(1)</p>
+      <p><strong>search:</strong> O(n)</p>
+    </div>
+  </div>
+
+  <h3>Visual: push() and pop() on a Stack</h3>
+  <div class="visual">
+    <p style="color:var(--text-dim); margin-bottom:1rem;">Stack: push A, B, C, D, E &rarr; then pop() twice</p>
+    <div style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; align-items:flex-end;">
+      <div>
+        <p style="color:var(--accent); margin-bottom:0.5rem; font-weight:600;">After 5 pushes</p>
+        <div class="stack-vertical">
+          <div class="ds-cell">A</div>
+          <div class="ds-cell">B</div>
+          <div class="ds-cell">C</div>
+          <div class="ds-cell">D</div>
+          <div class="ds-cell highlight">E &larr; TOP</div>
+        </div>
+      </div>
+      <div style="align-self:center;">
+        <span class="arrow">&rarr; pop() &rarr; E<br>&rarr; pop() &rarr; D</span>
+      </div>
+      <div>
+        <p style="color:var(--correct); margin-bottom:0.5rem; font-weight:600;">After 2 pops</p>
+        <div class="stack-vertical">
+          <div class="ds-cell">A</div>
+          <div class="ds-cell">B</div>
+          <div class="ds-cell highlight">C &larr; TOP</div>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--text-dim); margin-top:1rem;">Result: ['A', 'B', 'C']</p>
+  </div>
+
+  <h3>Stack Implementation in C++ (push function)</h3>
+  <pre><code><span class="keyword">void</span> <span class="type">push</span>(<span class="keyword">int</span> value) {
+    <span class="keyword">if</span> (top == SIZE - <span class="num">1</span>) {
+        <span class="comment">// [1] Stack is full -- cannot add</span>
+        std::cout &lt;&lt; <span class="string">"Stack sudah penuh!\n"</span>;
+    } <span class="keyword">else</span> {
+        <span class="comment">// [2] Increment top pointer</span>
+        top++;
+        <span class="comment">// [3] Store value at new top position</span>
+        stack[top] = value;
+    }
+}</code></pre>
+
+  <div class="insight">
+    <strong>Key Insight:</strong> In an array-based stack, <code>top</code> is an index. When pushing: first increment <code>top++</code>, then assign the value. The guard checks if <code>top == SIZE - 1</code> (full).
+  </div>
+</div>
+
+<!-- ===== QUEUE ===== -->
+<div class="section" id="concept-queue">
+  <h2>2. Queues (FIFO -- First In, First Out)</h2>
+
+  <div class="concept">
+    <h4>What is a Queue?</h4>
+    <p>A queue is like a line at a store: people join at the <strong>back</strong> (rear) and leave from the <strong>front</strong>. The first person in line is the first to be served.</p>
+  </div>
+
+  <div class="comparison">
+    <div class="compare-card">
+      <h4 style="color:var(--accent)">Key Operations</h4>
+      <p><strong>enqueue(x)</strong> -- Add element x at the rear</p>
+      <p><strong>dequeue()</strong> -- Remove element from the front</p>
+      <p><strong>front()/peek()</strong> -- Look at front element</p>
+      <p><strong>isEmpty()</strong> -- Check if queue is empty</p>
+    </div>
+    <div class="compare-card">
+      <h4 style="color:var(--accent4)">Important Variables</h4>
+      <p><strong>front</strong> -- Index of the first element</p>
+      <p><strong>rear</strong> -- Index of the last element</p>
+      <p><strong>size</strong> -- Number of elements</p>
+      <p>On <strong>enqueue</strong>: <code>rear++</code></p>
+      <p>On <strong>dequeue</strong>: <code>front++</code></p>
+    </div>
+  </div>
+
+  <h3>Visual: Queue with 8 elements</h3>
+  <div class="visual">
+    <p style="color:var(--text-dim); margin-bottom:0.8rem;">Queue implemented as array -- size = <strong style="color:var(--correct)">8</strong> (count the elements!)</p>
+    <div class="ds-container">
+      <div class="ds-cell" style="border-radius:8px 0 0 8px;">15</div>
+      <div class="ds-cell" style="border-radius:0;">17</div>
+      <div class="ds-cell" style="border-radius:0;">10</div>
+      <div class="ds-cell" style="border-radius:0;">9</div>
+      <div class="ds-cell" style="border-radius:0;">21</div>
+      <div class="ds-cell" style="border-radius:0;">19</div>
+      <div class="ds-cell" style="border-radius:0;">25</div>
+      <div class="ds-cell" style="border-radius:0 8px 8px 0;">20</div>
+    </div>
+    <div style="display:flex; justify-content:space-between; max-width:500px; margin:0.5rem auto;">
+      <span style="color:var(--correct);">&uarr; FRONT</span>
+      <span style="color:var(--accent4);">&uarr; REAR</span>
+    </div>
+  </div>
+
+  <h3>Visual: Transforming [12, 8, 9, 11, 1, 7] &rarr; [9, 11, 1, 7, 10]</h3>
+  <div class="visual">
+    <p style="color:var(--text-dim); margin-bottom:0.5rem;">Starting queue:</p>
+    <div class="ds-container">
+      <div class="ds-cell">12</div>
+      <div class="ds-cell">8</div>
+      <div class="ds-cell">9</div>
+      <div class="ds-cell">11</div>
+      <div class="ds-cell">1</div>
+      <div class="ds-cell">7</div>
+    </div>
+
+    <div class="steps" style="text-align:left; max-width:500px; margin:1rem auto;">
+      <div class="step"><strong>dequeue()</strong> &rarr; removes <strong>12</strong> from front</div>
+      <div class="step"><strong>dequeue()</strong> &rarr; removes <strong>8</strong> from front</div>
+      <div class="step"><strong>enqueue(10)</strong> &rarr; adds <strong>10</strong> at rear</div>
+    </div>
+
+    <p style="color:var(--text-dim); margin-top:0.5rem;">Resulting queue:</p>
+    <div class="ds-container">
+      <div class="ds-cell">9</div>
+      <div class="ds-cell">11</div>
+      <div class="ds-cell">1</div>
+      <div class="ds-cell">7</div>
+      <div class="ds-cell added">10</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Remember:</strong> <code>dequeue()</code> always removes from the <strong>front</strong>. <code>enqueue()</code> always adds to the <strong>rear</strong>. The operation to remove from a queue is called <code>dequeue()</code> (not pop -- that's for stacks!).
+  </div>
+</div>
+
+<!-- ===== LINKED LIST ===== -->
+<div class="section" id="concept-ll">
+  <h2>3. Linked Lists</h2>
+
+  <div class="concept">
+    <h4>What is a Linked List?</h4>
+    <p>A linked list stores data in <strong>nodes</strong>. Each node contains data and a pointer (reference) to the next node. Unlike arrays, nodes don't need to be in contiguous memory.</p>
+  </div>
+
+  <div class="comparison">
+    <div class="compare-card">
+      <h4 style="color:var(--accent)">Linked List Advantages</h4>
+      <p>Dynamic size (no fixed capacity)</p>
+      <p>Flexible memory allocation (non-contiguous)</p>
+      <p>O(1) insert/delete (if you have the node reference)</p>
+    </div>
+    <div class="compare-card">
+      <h4 style="color:var(--accent4)">Array Advantages</h4>
+      <p>O(1) random access by index (arr[k])</p>
+      <p>Better cache performance</p>
+      <p>No pointer overhead</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Trick Question Alert:</strong> "O(1) access to the k-th element" is an advantage of <strong>arrays</strong>, NOT linked lists. In a linked list, accessing the k-th element requires traversing from head &rarr; O(n).
+  </div>
+
+  <h3>Inserting a Node at the Beginning</h3>
+  <div class="steps">
+    <div class="step">Allocate memory for a new node</div>
+    <div class="step">Set the data for the new node</div>
+    <div class="step">Set the new node's <code>next</code> pointer to the current head</div>
+    <div class="step">Update <code>head</code> to point to the new node</div>
+  </div>
+
+  <pre><code><span class="keyword">void</span> <span class="type">insert</span>(<span class="keyword">int</span> data) {
+    <span class="keyword">struct</span> Node* newNode = (<span class="keyword">struct</span> Node*)malloc(<span class="keyword">sizeof</span>(<span class="keyword">struct</span> Node));
+    newNode-&gt;data = data;       <span class="comment">// Set data</span>
+    newNode-&gt;next = head;       <span class="comment">// Point to old head</span>
+    head = newNode;             <span class="comment">// New node becomes head</span>
+}</code></pre>
+
+  <h3>Visual: Circular Doubly Linked List (for Essay Q1)</h3>
+  <p>The exam gives a circular doubly linked list representing a queue (elevator line):</p>
+  <div class="visual">
+    <p style="color:var(--text-dim); margin-bottom:0.8rem;">Circular Double Linked List with tail</p>
+    <div class="ll-container">
+      <div class="ll-node head">Wahyu<br><small>(HEAD)</small></div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node target">Faiz</div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node">Rindu</div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node">Ano</div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node tail">Nisa<br><small>(TAIL)</small></div>
+    </div>
+    <p style="color:var(--text-dim); margin-top:0.3rem;">&circlearrowleft; circular: Nisa &harr; Wahyu</p>
+  </div>
+
+  <h3>Essay 1a: Deleting 'Faiz' (connecting Wahyu &harr; Rindu)</h3>
+  <div class="steps">
+    <div class="step">Save pointer to Faiz's node: <code>temp = Wahyu->next</code> (which is Faiz)</div>
+    <div class="step">Update Wahyu's next to skip Faiz: <code>Wahyu->next = Faiz->next</code> (Rindu)</div>
+    <div class="step">Update Rindu's prev to skip Faiz: <code>Rindu->prev = Faiz->prev</code> (Wahyu)</div>
+    <div class="step">Free/delete the Faiz node: <code>free(temp)</code></div>
+  </div>
+
+  <div class="visual">
+    <p style="color:var(--correct); margin-bottom:0.5rem;">After removing Faiz:</p>
+    <div class="ll-container">
+      <div class="ll-node head">Wahyu<br><small>(HEAD)</small></div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node">Rindu</div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node">Ano</div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node tail">Nisa<br><small>(TAIL)</small></div>
+    </div>
+    <p style="color:var(--text-dim); margin-top:0.3rem;">&circlearrowleft; circular: Nisa &harr; Wahyu</p>
+  </div>
+
+  <h3>Essay 1b: Inserting 'Faiz' between Ano and Nisa</h3>
+  <div class="steps">
+    <div class="step">Allocate a new node for Faiz</div>
+    <div class="step">Set Faiz's <code>next = Nisa</code> (the current tail)</div>
+    <div class="step">Set Faiz's <code>prev = Ano</code></div>
+    <div class="step">Update Ano's <code>next = Faiz</code></div>
+    <div class="step">Update Nisa's <code>prev = Faiz</code></div>
+  </div>
+
+  <div class="visual">
+    <p style="color:var(--correct); margin-bottom:0.5rem;">After inserting Faiz between Ano and Nisa:</p>
+    <div class="ll-container">
+      <div class="ll-node head">Wahyu</div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node">Rindu</div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node">Ano</div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node added" style="background:var(--correct); color:var(--bg);">Faiz<br><small>(NEW)</small></div>
+      <span class="ll-arrow-bi">&harr;</span>
+      <div class="ll-node tail">Nisa<br><small>(TAIL)</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TREES vs ARRAYS ===== -->
+<div class="section" id="concept-tree">
+  <h2>4. Trees vs Arrays -- Finding the Maximum</h2>
+
+  <div class="comparison">
+    <div class="compare-card">
+      <h4 style="color:var(--accent)">Array (unsorted)</h4>
+      <p>Must check <strong>every element</strong> to find the max.</p>
+      <p>Time: <strong>O(n)</strong></p>
+    </div>
+    <div class="compare-card">
+      <h4 style="color:var(--accent4)">Binary Search Tree (BST)</h4>
+      <p>Max is always at the <strong>rightmost node</strong>.</p>
+      <p>Time: <strong>O(log n)</strong> for balanced BST, but can be O(n) for skewed.</p>
+    </div>
+  </div>
+
+  <div class="visual">
+    <p style="color:var(--text-dim); margin-bottom:1rem;">Finding the maximum in each structure (both have 15 elements)</p>
+    <div style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap;">
+      <div>
+        <p style="color:var(--accent); font-weight:600;">Array: must visit ALL elements &rarr; O(n)</p>
+        <div class="ds-container" style="max-width:400px;">
+          <div class="ds-cell" style="font-size:0.75rem;">3</div>
+          <div class="ds-cell" style="font-size:0.75rem;">7</div>
+          <div class="ds-cell" style="font-size:0.75rem;">1</div>
+          <div class="ds-cell" style="font-size:0.75rem;">9</div>
+          <div class="ds-cell" style="font-size:0.75rem;">4</div>
+          <div class="ds-cell" style="font-size:0.75rem;">...</div>
+          <div class="ds-cell highlight" style="font-size:0.75rem;">15?</div>
+        </div>
+      </div>
+      <div>
+        <p style="color:var(--accent4); font-weight:600;">BST: follow right pointers &rarr; fewer visits</p>
+        <p style="color:var(--text-dim); font-size:0.9rem;">Root &rarr; right &rarr; right &rarr; ... &rarr; max!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Exam Answer:</strong> For the exam question, the answer is <strong>D) Tree is faster because fewer nodes need to be visited</strong>. In a BST, you only follow the right branch to find the maximum, visiting O(log n) nodes in a balanced tree, compared to O(n) for scanning an entire array.
+  </div>
+</div>
+
+<!-- ===== TIME COMPLEXITY ===== -->
+<div class="section" id="concept-complexity">
+  <h2>5. Time Complexity & Big-O Notation</h2>
+
+  <div class="concept">
+    <h4>What is Big-O?</h4>
+    <p><strong>Algorithm analysis</strong> is the process of estimating the resources (time, memory) an algorithm needs. Big-O gives us the <strong>upper bound</strong> (worst-case guarantee) of how an algorithm's running time grows with input size.</p>
+  </div>
+
+  <h3>Complexity Ordering (Fastest to Slowest)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Notation</th>
+        <th>Name</th>
+        <th>Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--correct); font-weight:700;">1 (fastest)</td>
+        <td><strong>O(1)</strong></td>
+        <td>Constant</td>
+        <td>Array access by index</td>
+      </tr>
+      <tr>
+        <td style="color:var(--correct);">2</td>
+        <td><strong>O(log n)</strong></td>
+        <td>Logarithmic</td>
+        <td>Binary search</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>O(n)</strong></td>
+        <td>Linear</td>
+        <td>Simple loop through array</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>O(n log n)</strong></td>
+        <td>Linearithmic</td>
+        <td>Merge sort, quicksort (avg)</td>
+      </tr>
+      <tr>
+        <td style="color:var(--accent5);">5</td>
+        <td><strong>O(n&sup2;)</strong></td>
+        <td>Quadratic</td>
+        <td>Bubble sort, insertion sort (worst)</td>
+      </tr>
+      <tr>
+        <td style="color:var(--accent4);">6</td>
+        <td><strong>O(n&sup3;)</strong></td>
+        <td>Cubic</td>
+        <td>Triple nested loops</td>
+      </tr>
+      <tr>
+        <td style="color:var(--wrong); font-weight:700;">7 (slowest)</td>
+        <td><strong>O(2<sup>n</sup>)</strong></td>
+        <td>Exponential</td>
+        <td>Recursive Fibonacci (naive)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="visual">
+    <p style="color:var(--accent); font-weight:600; margin-bottom:0.5rem;">Growth Rate Visualization (n = 16)</p>
+    <table style="max-width:500px; margin:0 auto;">
+      <tr><th>O(?)</th><th>n=16 operations</th><th>Bar</th></tr>
+      <tr><td>O(1)</td><td>1</td><td style="text-align:left;"><div style="background:var(--correct);height:18px;width:2px;border-radius:3px;"></div></td></tr>
+      <tr><td>O(log n)</td><td>4</td><td style="text-align:left;"><div style="background:var(--correct);height:18px;width:8px;border-radius:3px;"></div></td></tr>
+      <tr><td>O(n)</td><td>16</td><td style="text-align:left;"><div style="background:var(--accent);height:18px;width:32px;border-radius:3px;"></div></td></tr>
+      <tr><td>O(n log n)</td><td>64</td><td style="text-align:left;"><div style="background:var(--accent2);height:18px;width:80px;border-radius:3px;"></div></td></tr>
+      <tr><td>O(n&sup3;)</td><td>4,096</td><td style="text-align:left;"><div style="background:var(--accent5);height:18px;width:160px;border-radius:3px;"></div></td></tr>
+      <tr><td>O(2<sup>n</sup>)</td><td>65,536</td><td style="text-align:left;"><div style="background:var(--wrong);height:18px;width:250px;border-radius:3px;"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="insight">
+    <strong>Exam Answer for Short Answer Q1:</strong> Ordered fastest to slowest:<br>
+    <strong style="color:var(--accent);">(b) O(1) &rarr; (a) O(log n) &rarr; (e) O(n log n) &rarr; (d) O(n&sup3;) &rarr; (c) O(2<sup>n</sup>)</strong>
+  </div>
+
+  <div class="insight">
+    <strong>Why worst-case?</strong> We typically analyze the <strong>worst-case</strong> scenario because it gives us an <strong>upper bound guarantee</strong>. We know the algorithm will NEVER be slower than this. Best-case is optimistic and doesn't help with guarantees.
+  </div>
+</div>
+
+<!-- ===== FLOWCHART ===== -->
+<div class="section" id="concept-flowchart">
+  <h2>6. Flowchart Symbols</h2>
+
+  <table>
+    <thead>
+      <tr><th>Shape</th><th>Meaning</th><th>Example</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align:center;"><div style="background:var(--correct);color:var(--bg);padding:6px 20px;border-radius:50px;display:inline-block;font-weight:600;">Start/End</div></td>
+        <td>Terminal (Start or End)</td>
+        <td>Begin, Stop</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><div style="background:var(--accent);color:var(--bg);padding:6px 20px;border-radius:6px;display:inline-block;font-weight:600;">Process</div></td>
+        <td>Process / Computation</td>
+        <td>x = x + 1</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><div style="background:var(--accent5);color:var(--bg);padding:8px 16px;transform:rotate(45deg);display:inline-block;font-size:0.6rem;font-weight:600;">?</div></td>
+        <td><strong>Decision (Diamond)</strong></td>
+        <td>if x > 180</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><div style="background:var(--accent4);color:var(--bg);padding:6px 20px;transform:skewX(-15deg);display:inline-block;font-weight:600;"><span style="transform:skewX(15deg);display:inline-block;">I/O</span></div></td>
+        <td>Input / Output (Parallelogram)</td>
+        <td>print result</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <strong>Exam Q6:</strong> The diamond shape represents a <strong>decision/branching (if)</strong> -- answer C.
+  </div>
+</div>
+
+<!-- ===== SORTING ===== -->
+<div class="section" id="concept-sorting">
+  <h2>7. Sorting -- Insertion Sort</h2>
+
+  <div class="concept">
+    <h4>Insertion Sort</h4>
+    <p>Builds a sorted portion one element at a time. For each new element, it shifts larger elements to the right and inserts the new element in its correct position.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Case</th><th>Time</th><th>When?</th></tr></thead>
+    <tbody>
+      <tr><td>Best case</td><td style="color:var(--correct);">O(n)</td><td>Already sorted -- each element only compared once</td></tr>
+      <tr><td>Worst case</td><td style="color:var(--wrong);">O(n&sup2;)</td><td>Reverse sorted -- every element must be shifted</td></tr>
+      <tr><td>Average case</td><td>O(n&sup2;)</td><td>Random order</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================================================ -->
+<!--                    PRACTICE PROBLEMS                          -->
+<!-- ============================================================ -->
+
+<!-- ===== MULTIPLE CHOICE ===== -->
+<div class="section" id="mc">
+  <h2>Multiple Choice -- Interactive Practice (30 points)</h2>
+  <p style="color:var(--text-dim); margin-bottom:1rem;">Click an option, then click "Show Answer" to check. Score tracker at the bottom.</p>
+  <div class="score-display">Your Score: <span class="score-num" id="scoreDisplay">0</span> / 12</div>
+
+  <!-- Q1 -->
+  <div class="question" data-answer="2" data-id="q1">
+    <div class="q-header">
+      <span class="q-num">Question 1</span>
+      <span class="q-tag">LO2 - Queue</span>
+    </div>
+    <p class="q-text">Which operation is used to remove an element from a <strong>queue</strong> ("antrian")?</p>
+    <ul class="options">
+      <li data-idx="0">A) pop()</li>
+      <li data-idx="1">B) delete()</li>
+      <li data-idx="2">C) dequeue()</li>
+      <li data-idx="3">D) remove()</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: C) dequeue()</h4>
+      <p><strong>dequeue()</strong> is the standard operation to remove (and return) the front element of a queue. <code>pop()</code> is for stacks. <code>delete()</code> and <code>remove()</code> are not standard queue operations.</p>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question" data-answer="1" data-id="q2">
+    <div class="q-header">
+      <span class="q-num">Question 2</span>
+      <span class="q-tag">LO2 - Stack</span>
+    </div>
+    <p class="q-text">Stack: ['A', 'B', 'C', 'D', 'E'] (A pushed first, E pushed last). After <strong>two pop()</strong> operations, what remains?</p>
+    <ul class="options">
+      <li data-idx="0">A) ['E', 'D', 'C']</li>
+      <li data-idx="1">B) ['A', 'B', 'C']</li>
+      <li data-idx="2">C) ['C', 'D', 'E']</li>
+      <li data-idx="3">D) ['B', 'C', 'D']</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: B) ['A', 'B', 'C']</h4>
+      <p>Stack is LIFO. E was pushed last, so it's on top. First pop() removes E, second pop() removes D. Remaining: ['A', 'B', 'C'].</p>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question" data-answer="1" data-id="q3">
+    <div class="q-header">
+      <span class="q-num">Question 3</span>
+      <span class="q-tag">LO2 - Queue</span>
+    </div>
+    <p class="q-text">Given a queue implemented with an array: [15, 17, 10, 9, 21, 19, 25, 20]. What is the <strong>size</strong> of this queue?</p>
+    <ul class="options">
+      <li data-idx="0">A) 10</li>
+      <li data-idx="1">B) 8</li>
+      <li data-idx="2">C) 5</li>
+      <li data-idx="3">D) 4</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: B) 8</h4>
+      <p>Simply count the elements in the array: 15, 17, 10, 9, 21, 19, 25, 20 = <strong>8 elements</strong>. The size of a queue is the number of elements currently stored in it.</p>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question" data-answer="3" data-id="q4">
+    <div class="q-header">
+      <span class="q-num">Question 4</span>
+      <span class="q-tag">LO1 - Concepts</span>
+    </div>
+    <p class="q-text">Which data structure uses the <strong>LIFO (Last In, First Out)</strong> principle?</p>
+    <ul class="options">
+      <li data-idx="0">A) queue</li>
+      <li data-idx="1">B) linked list</li>
+      <li data-idx="2">C) array</li>
+      <li data-idx="3">D) stack</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: D) stack</h4>
+      <p>A <strong>stack</strong> follows LIFO -- the last element pushed is the first to be popped. A queue follows FIFO. Arrays and linked lists are general-purpose and don't enforce a specific access order.</p>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question" data-answer="3" data-id="q5">
+    <div class="q-header">
+      <span class="q-num">Question 5</span>
+      <span class="q-tag">LO1 - Complexity</span>
+    </div>
+    <p class="q-text">An array and a tree both store 15 elements. How do their running times compare for <strong>finding the maximum</strong>?</p>
+    <ul class="options">
+      <li data-idx="0">A) Both O(n) since they have the same number of elements</li>
+      <li data-idx="1">B) Array is faster because it's simpler and doesn't need pointers</li>
+      <li data-idx="2">C) Both O(log n) since the data count is the same</li>
+      <li data-idx="3">D) Tree is faster because fewer nodes need to be visited</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: D) Tree is faster because fewer nodes need to be visited</h4>
+      <p>In a BST, the maximum is at the rightmost node -- you only traverse down the right branch (O(log n) for balanced tree). In an unsorted array, you must check every element (O(n)).</p>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question" data-answer="2" data-id="q6">
+    <div class="q-header">
+      <span class="q-num">Question 6</span>
+      <span class="q-tag">LO1 - Flowchart</span>
+    </div>
+    <p class="q-text">The <strong>diamond shape</strong> in a flowchart is used to represent:</p>
+    <ul class="options">
+      <li data-idx="0">A) input/output data</li>
+      <li data-idx="1">B) a process (computation, etc.)</li>
+      <li data-idx="2">C) branching / decision (if)</li>
+      <li data-idx="3">D) loop / iteration (while/for-loop)</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: C) branching / decision (if)</h4>
+      <p>The diamond shape in flowcharts represents a <strong>decision point</strong> with Yes/No or True/False branches. Rectangles are processes, parallelograms are I/O, and ovals/rounded rectangles are terminals.</p>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question" data-answer="0" data-id="q7">
+    <div class="q-header">
+      <span class="q-num">Question 7</span>
+      <span class="q-tag">LO1 - Concepts</span>
+    </div>
+    <p class="q-text">Estimating the resources (time/memory) that an algorithm will need is called:</p>
+    <ul class="options">
+      <li data-idx="0">A) algorithm analysis</li>
+      <li data-idx="1">B) algorithm prediction</li>
+      <li data-idx="2">C) algorithm manipulation</li>
+      <li data-idx="3">D) algorithm optimization</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: A) algorithm analysis</h4>
+      <p><strong>Algorithm analysis</strong> (analisis algoritma) is the formal study of estimating resource requirements of algorithms. Optimization is improving an algorithm, not analyzing it.</p>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question" data-answer="2" data-id="q8">
+    <div class="q-header">
+      <span class="q-num">Question 8</span>
+      <span class="q-tag">LO1 - Complexity</span>
+    </div>
+    <p class="q-text">Insertion sort has O(n) best-case and O(n&sup2;) worst-case. For giving an <strong>upper bound guarantee</strong>, which do we choose?</p>
+    <ul class="options">
+      <li data-idx="0">A) best-case scenario</li>
+      <li data-idx="1">C) average of both</li>
+      <li data-idx="2">B) worst-case scenario</li>
+      <li data-idx="3">D) the most frequent case</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: B) worst-case scenario</h4>
+      <p>The <strong>worst-case</strong> gives us an <strong>upper bound guarantee</strong>. It tells us the maximum time an algorithm could possibly take, which is crucial for reliability guarantees. Big-O notation represents this upper bound.</p>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question" data-answer="3" data-id="q9">
+    <div class="q-header">
+      <span class="q-num">Question 9</span>
+      <span class="q-tag">LO2 - Queue</span>
+    </div>
+    <p class="q-text">When adding a new element to a queue (enqueue) implemented with an array, which variable is updated?</p>
+    <ul class="options">
+      <li data-idx="0">A) front, updated with front--</li>
+      <li data-idx="1">B) front, updated with front++</li>
+      <li data-idx="2">C) rear, updated with rear--</li>
+      <li data-idx="3">D) rear, updated with rear++</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: D) rear, updated with rear++</h4>
+      <p>Enqueue adds to the <strong>back</strong> of the queue, so we increment <code>rear</code>. The <code>front</code> pointer only changes during <code>dequeue</code>. <code>rear++</code> moves the rear pointer forward to make room for the new element.</p>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question" data-answer="0" data-id="q10">
+    <div class="q-header">
+      <span class="q-num">Question 10</span>
+      <span class="q-tag">LO2 - Linked List</span>
+    </div>
+    <p class="q-text">Which of the following is <strong>NOT</strong> an advantage of linked lists over arrays?</p>
+    <ul class="options">
+      <li data-idx="0">A) Accessing the k-th element is easier, with O(1)</li>
+      <li data-idx="1">B) Insert or delete is O(1) (given access to the node)</li>
+      <li data-idx="2">C) Memory allocation is more flexible (non-contiguous)</li>
+      <li data-idx="3">D) Size is more flexible (doesn't need to be predetermined)</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: A) Accessing the k-th element is easier, with O(1)</h4>
+      <p>O(1) random access is an advantage of <strong>arrays</strong>, not linked lists! In a linked list, to reach the k-th element you must traverse from the head, which is O(k) = O(n). B, C, and D are all genuine advantages of linked lists.</p>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question" data-answer="0" data-id="q11">
+    <div class="q-header">
+      <span class="q-num">Question 11</span>
+      <span class="q-tag">LO2 - Linked List</span>
+    </div>
+    <p class="q-text">The sequence: (i) Allocate memory (ii) Set data (iii) Set old head as 'next' of new node (iv) Set new node as head. This describes:</p>
+    <ul class="options">
+      <li data-idx="0">A) Adding a new node at the beginning of a linked list</li>
+      <li data-idx="1">B) Adding a new node in the middle of a linked list</li>
+      <li data-idx="2">C) Adding a new node at the end of a linked list</li>
+      <li data-idx="3">D) Deleting a node from the middle of a linked list</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: A) Adding a new node at the beginning</h4>
+      <p>Step (iii) "Set old head as next of new node" and step (iv) "Set new node as head" -- these two steps clearly indicate <strong>prepending</strong> to the list. The new node becomes the new head, and it points to the old head.</p>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question" data-answer="1" data-id="q12">
+    <div class="q-header">
+      <span class="q-num">Question 12</span>
+      <span class="q-tag">LO2 - Linked List</span>
+    </div>
+    <p class="q-text">The C++ code: <code>newNode->data = data; newNode->next = head; head = newNode;</code> is a command for:</p>
+    <ul class="options">
+      <li data-idx="0">A) Adding a new node in the middle of a queue</li>
+      <li data-idx="1">B) Adding a new node at the beginning of a linked list</li>
+      <li data-idx="2">C) Adding a new node at the end of a linked list</li>
+      <li data-idx="3">D) Adding a new node at the end of a stack</li>
+    </ul>
+    <button class="answer-btn" onclick="revealAnswer(this)">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: B) Adding a new node at the beginning of a linked list</h4>
+      <p>The code sets <code>newNode->next = head</code> (point to current head) then <code>head = newNode</code> (make newNode the new head). This is the classic <strong>insert-at-head</strong> operation for a singly linked list.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SHORT ANSWER ===== -->
+<div class="section" id="short">
+  <h2>Short Answer Questions (20 points)</h2>
+
+  <!-- SA1 -->
+  <div class="question" style="border-left-color:var(--accent3);">
+    <div class="q-header">
+      <span class="q-num">Short Answer 1</span>
+      <span class="q-tag" style="background:var(--accent3);">Complexity</span>
+    </div>
+    <p class="q-text">Order these time complexities from fastest (lightest) to slowest (heaviest):</p>
+    <p>(a) O(log x) &nbsp;&nbsp; (b) O(1) &nbsp;&nbsp; (c) O(2<sup>n</sup>) &nbsp;&nbsp; (d) O(n&sup3;) &nbsp;&nbsp; (e) O(n log n)</p>
+    <button class="answer-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: (b) &rarr; (a) &rarr; (e) &rarr; (d) &rarr; (c)</h4>
+      <table>
+        <tr><th>Rank</th><th>Symbol</th><th>Complexity</th><th>Why</th></tr>
+        <tr><td>1</td><td>(b)</td><td>O(1)</td><td>Constant -- doesn't grow at all</td></tr>
+        <tr><td>2</td><td>(a)</td><td>O(log n)</td><td>Grows very slowly (halving each step)</td></tr>
+        <tr><td>3</td><td>(e)</td><td>O(n log n)</td><td>Slightly worse than linear</td></tr>
+        <tr><td>4</td><td>(d)</td><td>O(n&sup3;)</td><td>Polynomial -- triple nested loop</td></tr>
+        <tr><td>5</td><td>(c)</td><td>O(2<sup>n</sup>)</td><td>Exponential -- grows fastest</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SA2 -->
+  <div class="question" style="border-left-color:var(--accent3);">
+    <div class="q-header">
+      <span class="q-num">Short Answer 2</span>
+      <span class="q-tag" style="background:var(--accent3);">Stack Code</span>
+    </div>
+    <p class="q-text">Fill in the three blank lines in the stack <code>push()</code> function:</p>
+    <pre><code><span class="keyword">void</span> push(<span class="keyword">int</span> value) {
+    <span class="keyword">if</span> (top == SIZE - <span class="num">1</span>) {
+        [1] _______________
+    } <span class="keyword">else</span> {
+        [2] _______________
+        [3] _______________
+    }
+}</code></pre>
+    <p>Choose from: (a) cout &lt;&lt; "Stack sudah penuh!" &nbsp; (b) cout &lt;&lt; "Stack kosong!" &nbsp; (c) top++ &nbsp; (d) top-- &nbsp; (e) stack[top]=value &nbsp; (f) value=stack[top]</p>
+    <button class="answer-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer:</h4>
+      <div class="steps">
+        <div class="step"><strong>[1] = (a)</strong> <code>std::cout &lt;&lt; "Stack sudah penuh!\n";</code> -- When top == SIZE-1, the stack is <strong>full</strong>, so print "Stack is full!"</div>
+        <div class="step"><strong>[2] = (c)</strong> <code>top++;</code> -- Increment the top pointer to make room for the new element</div>
+        <div class="step"><strong>[3] = (e)</strong> <code>stack[top] = value;</code> -- Store the value at the new top position</div>
+      </div>
+      <p style="margin-top:0.5rem;">Logic: First check if full &rarr; if not, move top up &rarr; then place the value there.</p>
+    </div>
+  </div>
+
+  <!-- SA3 -->
+  <div class="question" style="border-left-color:var(--accent3);">
+    <div class="q-header">
+      <span class="q-num">Short Answer 3</span>
+      <span class="q-tag" style="background:var(--accent3);">Queue Ops</span>
+    </div>
+    <p class="q-text">Transform queue [12, 8, 9, 11, 1, 7] into [9, 11, 1, 7, 10]. List the operations needed.</p>
+    <button class="answer-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+    <div class="explanation">
+      <h4>Answer: dequeue(), dequeue(), enqueue(10)</h4>
+      <div class="steps">
+        <div class="step"><strong>dequeue()</strong> -- removes 12 from front &rarr; [8, 9, 11, 1, 7]</div>
+        <div class="step"><strong>dequeue()</strong> -- removes 8 from front &rarr; [9, 11, 1, 7]</div>
+        <div class="step"><strong>enqueue(10)</strong> -- adds 10 to rear &rarr; [9, 11, 1, 7, 10]</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ESSAY ===== -->
+<div class="section" id="essay">
+  <h2>Essay Questions (50 points)</h2>
+
+  <!-- Essay 1 -->
+  <div class="question" style="border-left-color:var(--accent5);">
+    <div class="q-header">
+      <span class="q-num">Essay 1</span>
+      <span class="q-tag" style="background:var(--accent5);">Linked List Operations</span>
+    </div>
+    <p class="q-text">Given a circular doubly linked list: Wahyu &harr; Faiz &harr; Rindu &harr; Ano &harr; Nisa (circular, with Wahyu as head and Nisa as tail):</p>
+    <p><strong>a)</strong> How to remove 'Faiz' from the list?</p>
+    <p><strong>b)</strong> How to insert 'Faiz' between 'Ano' and 'Nisa'?</p>
+    <button class="answer-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+    <div class="explanation">
+      <h4>Part a) Removing Faiz</h4>
+      <p>In a doubly linked list, to delete a node you must update both the previous and next neighbors:</p>
+      <pre><code><span class="comment">// Save reference to Faiz</span>
+temp = Wahyu->next;  <span class="comment">// temp points to Faiz</span>
+
+<span class="comment">// Bypass Faiz: connect Wahyu directly to Rindu</span>
+Wahyu->next = Faiz->next;    <span class="comment">// Wahyu->next = Rindu</span>
+Rindu->prev = Faiz->prev;    <span class="comment">// Rindu->prev = Wahyu</span>
+
+<span class="comment">// Free memory</span>
+free(temp);</code></pre>
+
+      <h4 style="margin-top:1rem;">Part b) Inserting Faiz between Ano and Nisa</h4>
+      <pre><code><span class="comment">// Create new node</span>
+newNode = malloc(sizeof(Node));
+newNode->data = "Faiz";
+
+<span class="comment">// Wire up the pointers</span>
+newNode->next = Nisa;     <span class="comment">// Faiz points forward to Nisa</span>
+newNode->prev = Ano;      <span class="comment">// Faiz points backward to Ano</span>
+Ano->next = newNode;      <span class="comment">// Ano now points forward to Faiz</span>
+Nisa->prev = newNode;     <span class="comment">// Nisa now points backward to Faiz</span></code></pre>
+
+      <div class="insight">
+        <strong>Key principle:</strong> In a doubly linked list insertion, always set the new node's pointers first, then update the neighbors. This prevents losing references.
+      </div>
+    </div>
+  </div>
+
+  <!-- Essay 2 -->
+  <div class="question" style="border-left-color:var(--accent5);">
+    <div class="q-header">
+      <span class="q-num">Essay 2</span>
+      <span class="q-tag" style="background:var(--accent5);">Flowchart & Big-O</span>
+    </div>
+    <p class="q-text">Given pseudocode that calculates the average score of students taller than 180cm:</p>
+    <pre><code><span class="num">1</span>  Masukkan data <span class="type">Mahasiswa</span>
+<span class="num">2</span>  totalScore = <span class="num">0</span>
+<span class="num">3</span>  tallStudentCount = <span class="num">0</span>
+<span class="num">4</span>  <span class="keyword">for</span> student <span class="keyword">in</span> Mahasiswa <span class="keyword">do</span>
+<span class="num">5</span>      <span class="keyword">if</span> student.height > <span class="num">180</span> <span class="keyword">then</span>
+<span class="num">6</span>          totalScore = totalScore + student.score
+<span class="num">7</span>          tallStudentCount = tallStudentCount + <span class="num">1</span>
+<span class="num">8</span>  averageScore = totalScore / tallStudentCount
+<span class="num">9</span>  <span class="keyword">print</span> averageScore</code></pre>
+    <p><strong>a)</strong> Draw the flowchart</p>
+    <p><strong>b)</strong> Analyze worst-case running time (Big-O)</p>
+    <button class="answer-btn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+    <div class="explanation">
+      <h4>Part a) Flowchart</h4>
+
+      <div class="flow-container">
+        <div class="flow-box flow-start">START</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-box flow-io"><span>Input: Mahasiswa data</span></div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-box flow-process">totalScore = 0<br>tallStudentCount = 0</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-box flow-decision" style="border-radius:2px; padding:0.8rem;">More students?<br>(for loop check)</div>
+        <div class="flow-row">
+          <div>
+            <div class="flow-label">YES &darr;</div>
+          </div>
+          <div style="margin-left:8rem;">
+            <div class="flow-label">NO &rarr; exit loop</div>
+          </div>
+        </div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-box flow-decision" style="border-radius:2px; padding:0.8rem;">student.height > 180?</div>
+        <div class="flow-row">
+          <div>
+            <div class="flow-label">YES &darr;</div>
+          </div>
+        </div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-box flow-process">totalScore += student.score<br>tallStudentCount += 1</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-box flow-process" style="background:var(--text-dim); color:var(--bg);">(loop back to next student)</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-box flow-process">averageScore = totalScore / tallStudentCount</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-box flow-io"><span>Print averageScore</span></div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-box flow-start">END</div>
+      </div>
+
+      <p style="margin-top:1rem; font-size:0.9rem; color:var(--text-dim);">
+        <strong>Legend:</strong>
+        <span style="color:var(--correct);">Rounded = Start/End</span> |
+        <span style="color:var(--accent);">Rectangle = Process</span> |
+        <span style="color:var(--accent5);">Dashed box = Decision</span> |
+        <span style="color:var(--accent4);">Skewed = I/O</span>
+      </p>
+
+      <h4 style="margin-top:1.5rem;">Part b) Running Time Analysis</h4>
+
+      <table>
+        <thead><tr><th>Line</th><th>Operation</th><th>Cost</th><th>Times</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Input data</td><td>O(1)</td><td>1</td></tr>
+          <tr><td>2-3</td><td>Initialize variables</td><td>O(1)</td><td>1</td></tr>
+          <tr><td>4</td><td>For loop</td><td>--</td><td>n iterations</td></tr>
+          <tr><td>5</td><td>If check (comparison)</td><td>O(1)</td><td>n</td></tr>
+          <tr><td>6-7</td><td>Addition + increment</td><td>O(1)</td><td>up to n</td></tr>
+          <tr><td>8</td><td>Division</td><td>O(1)</td><td>1</td></tr>
+          <tr><td>9</td><td>Print</td><td>O(1)</td><td>1</td></tr>
+        </tbody>
+      </table>
+
+      <div class="insight" style="margin-top:1rem;">
+        <strong>Total: O(n)</strong><br>
+        The dominant cost is the <strong>for loop</strong> which iterates over all n students. Everything inside the loop (comparison, addition) is O(1). The worst case occurs when <strong>all students are taller than 180cm</strong>, so lines 6-7 execute every iteration. Total: O(1) + O(n) &times; O(1) + O(1) = <strong>O(n)</strong>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUICK REFERENCE CHEAT SHEET ===== -->
+<div class="section" id="cheatsheet">
+  <h2>Quick Reference Cheat Sheet</h2>
+
+  <table>
+    <thead>
+      <tr><th>Data Structure</th><th>Access</th><th>Insert</th><th>Delete</th><th>Search</th><th>Principle</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Array</strong></td><td style="color:var(--correct);">O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>Index-based</td></tr>
+      <tr><td><strong>Stack</strong></td><td>O(n)</td><td style="color:var(--correct);">O(1)</td><td style="color:var(--correct);">O(1)</td><td>O(n)</td><td>LIFO</td></tr>
+      <tr><td><strong>Queue</strong></td><td>O(n)</td><td style="color:var(--correct);">O(1)</td><td style="color:var(--correct);">O(1)</td><td>O(n)</td><td>FIFO</td></tr>
+      <tr><td><strong>Linked List</strong></td><td>O(n)</td><td style="color:var(--correct);">O(1)*</td><td style="color:var(--correct);">O(1)*</td><td>O(n)</td><td>Node-based</td></tr>
+      <tr><td><strong>BST (balanced)</strong></td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>Ordered tree</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--text-dim); font-size:0.85rem;">* O(1) if you already have a reference to the node/position</p>
+
+  <h3 style="margin-top:1.5rem;">Operations Quick Reference</h3>
+  <table>
+    <thead><tr><th>Stack</th><th>Queue</th></tr></thead>
+    <tbody>
+      <tr><td>push() -- add to top</td><td>enqueue() -- add to rear</td></tr>
+      <tr><td>pop() -- remove from top</td><td>dequeue() -- remove from front</td></tr>
+      <tr><td>LIFO (Last In, First Out)</td><td>FIFO (First In, First Out)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div> <!-- end container -->
+
+<script>
+// Interactive quiz logic
+let score = 0;
+const answered = new Set();
+
+document.querySelectorAll('.options li').forEach(li => {
+  li.addEventListener('click', function() {
+    const question = this.closest('.question');
+    if (answered.has(question.dataset.id)) return;
+
+    // Remove previous selection in this question
+    question.querySelectorAll('.options li').forEach(l => l.style.outline = 'none');
+    this.style.outline = '2px solid var(--accent)';
+    question.dataset.selected = this.dataset.idx;
+  });
+});
+
+function revealAnswer(btn) {
+  const question = btn.closest('.question');
+  const explanation = question.querySelector('.explanation');
+  explanation.classList.add('show');
+
+  if (answered.has(question.dataset.id)) return;
+
+  const correctIdx = parseInt(question.dataset.answer);
+  const selected = parseInt(question.dataset.selected);
+  const options = question.querySelectorAll('.options li');
+
+  // Mark correct answer
+  options[correctIdx].classList.add('correct');
+
+  // Mark wrong if different
+  if (!isNaN(selected) && selected !== correctIdx) {
+    options[selected].classList.add('wrong');
+  }
+
+  // Update score
+  if (selected === correctIdx) {
+    score++;
+    document.getElementById('scoreDisplay').textContent = score;
+  }
+
+  answered.add(question.dataset.id);
+  btn.textContent = 'Answer Revealed';
+  btn.disabled = true;
+  btn.style.opacity = '0.5';
+}
+
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const progress = (scrollTop / scrollHeight) * 100;
+  document.getElementById('progressBar').style.width = progress + '%';
+});
+</script>
+
+</body>
+</html>
